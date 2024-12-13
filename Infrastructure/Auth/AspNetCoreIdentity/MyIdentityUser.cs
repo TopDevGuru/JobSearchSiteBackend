@@ -2,4 +2,4 @@
 
 namespace Infrastructure.Auth.AspNetCoreIdentity;
 
-public class MyIdentityUser : IdentityUser;
+public class MyIdentityUser : IdentityUser<long>;
