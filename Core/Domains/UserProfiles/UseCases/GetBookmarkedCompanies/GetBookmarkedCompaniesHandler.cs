@@ -1,7 +1,7 @@
 ﻿using Core.Domains._Shared.Pagination;
 using Core.Domains._Shared.UseCaseStructure;
 using Core.Domains.Companies;
-using Core.Domains.UserProfiles.Dtos;
+using Core.Domains.Companies.Dtos;
 using Core.Persistence.EfCore;
 using Core.Services.Auth.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +9,8 @@ using Shared.Result;
 
 namespace Core.Domains.UserProfiles.UseCases.GetBookmarkedCompanies;
 
-public class GetBookmarkedCompaniesHandler(ICurrentAccountService currentAccountService,
+public class GetBookmarkedCompaniesHandler(
+    ICurrentAccountService currentAccountService,
     MainDataContext context) 
     : IRequestHandler<GetBookmarkedCompaniesRequest, Result<GetBookmarkedCompaniesResponse>>
 {
@@ -33,13 +34,13 @@ public class GetBookmarkedCompaniesHandler(ICurrentAccountService currentAccount
             .Take(request.PaginationSpec.PageSize)
             .ToListAsync(cancellationToken);
 
-        var companyShortDtos = bookmarkedCompanies
-            .Select(x => new CompanyShortDto(x.Id, x.Name, x.Description, x.CountryId)).ToList();
+        var companyInfocardDtos = bookmarkedCompanies
+            .Select(x => new CompanyInfocardDto(x.Id, x.Name, x.Description, x.CountryId)).ToList();
 
         var paginationResponse = new PaginationResponse(count, request.PaginationSpec.PageNumber,
             request.PaginationSpec.PageSize);
         
-        var response = new GetBookmarkedCompaniesResponse(companyShortDtos, paginationResponse);
+        var response = new GetBookmarkedCompaniesResponse(companyInfocardDtos, paginationResponse);
 
         return response;
     }
