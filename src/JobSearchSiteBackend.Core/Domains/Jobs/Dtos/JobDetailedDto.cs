@@ -4,9 +4,11 @@ namespace JobSearchSiteBackend.Core.Domains.Jobs.Dtos;
 
 public record JobDetailedDto(
     long Id,
-    string? CompanyLogoBase64,
+    long CompanyId,
+    string? CompanyLogoLink,
     string CompanyName,
-    ICollection<LocationDto> Locations,
+    string? CompanyDescription,
+    ICollection<LocationDto> Locations, // todo stringlocationdto??
     long CategoryId,
     string Title,
     string? Description,
@@ -17,4 +19,6 @@ public record JobDetailedDto(
     ICollection<string> NiceToHaves,
     JobSalaryInfoDto? SalaryInfo,
     ICollection<long>? EmploymentTypeIds,
-    ICollection<long>? ContractTypeIds);
+    ICollection<long>? ContractTypeIds,
+    bool IsBookmarked,
+    long? ApplicationId);
